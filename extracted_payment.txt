@@ -1,0 +1,103 @@
+child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                const Center(
+                                                  child: Text(
+                                                    'PAYMENT DETAIL',
+                                                    style: TextStyle(fontSize: 16, color: Colors.grey, fontWeight: FontWeight.w500),
+                                                  ),
+                                                ),
+                                                Expanded(
+                                                    flex: 1,
+                                                    child: pendingList.isNotEmpty
+                                                        ? ListView.builder(
+                                                            padding: const EdgeInsets.only(top: 12),
+                                                            physics: pendingList.length > 6 ? AlwaysScrollableScrollPhysics() : NeverScrollableScrollPhysics(),
+                                                            itemCount: pendingList.length,
+                                                            itemBuilder: (context, index) {
+                                                              final pending = pendingList[index];
+                                                              return InkWell(
+                                                                  onTap: () {
+                                                                    isClicked
+                                                                        ? setState(() {
+                                                                            if (index + 1 == pendingList.length) {
+                                                                              if (pendingList[index - 1].isSelected == true) {
+                                                                                pending.isSelected = pendingList[index].isSelected == false ? true : false;
+                                                                                pendingList[index].slectColor = pendingList[index].isSelected == false ? Colors.green : Colors.red;
+                                                                                pendingList[index - 1].slectColor = pendingList[index].isSelected == false ? Colors.red : Colors.grey;
+                                                                                isDisable = pendingList[index].isSelected == false ? true : false;
+                                                                                payController.text = '0';
+                                                                                updateTotal();
+                                                                              } else {
+                                                                                isDisable = true;
+                                                                              }
+                                                                            } else if (index == 0) {
+                                                                              if (pendingList[1].isSelected == false) {
+                                                                                pending.isSelected = pendingList[index].isSelected == false ? true : false;
+                                                                                updateTotal();
+                                                                                pendingList[0].slectColor = pendingList[index].isSelected == false ? Colors.green : Colors.red;
+                                                                              }
+                                                                            } else if (pendingList[index + 1].isSelected == false && pendingList[index - 1].isSelected == true) {
+                                                                              pending.isSelected = pendingList[index].isSelected == false ? true : false;
+                                                                              updateTotal();
+                                                                              pendingList[index].slectColor = pendingList[index].isSelected == false ? Colors.green : Colors.red;
+                                                                              pendingList[index - 1].slectColor = pendingList[index].isSelected == false ? Colors.red : Colors.grey;
+                                                                            }
+                                                                          })
+                                                                        : null;
+                                                                  },
+                                                                  child: Container(
+                                                                      color: pending.isSelected ? const Color.fromARGB(255, 252, 233, 178) : const Color.fromARGB(255, 182, 182, 182),
+                                                                      height: 45,
+                                                                      padding: const EdgeInsets.only(left: 24, right: 24),
+                                                                      margin: const EdgeInsets.only(bottom: 4),
+                                                                      child: Row(
+                                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                                        children: [
+                                                                          Expanded(
+                                                                            child: Text(
+                                                                              '@',
+                                                                              style: TextStyle(color: pending.slectColor, fontSize: 20, fontWeight: FontWeight.bold),
+                                                                            ),
+                                                                          ),
+                                                                          Expanded(flex: 2, child: Text(pending.desc.toString())),
+                                                                          Expanded(
+                                                                              child: Text(
+                                                                            pending.total.toString(),
+                                                                            textAlign: TextAlign.right,
+                                                                          )),
+                                                                        ],
+                                                                      )));
+                                                            },
+                                                          )
+                                                        : const Padding(
+                                                            padding: EdgeInsets.only(top: 12),
+                                                            child: Text(
+                                                              'No Pending Due',
+                                                              style: TextStyle(color: Colors.orangeAccent),
+                                                            ))),
+                                                if (isClicked == false)
+                                                  Container(
+                                                      color: const Color.fromARGB(255, 252, 233, 178),
+                                                      height: 45,
+                                                      padding: const EdgeInsets.only(left: 24, right: 24),
+                                                      margin: const EdgeInsets.only(bottom: 4),
+                                                      child: Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        children: [
+                                                          const Expanded(
+                                                            child: Text(
+                                                              '@',
+                                                              style: TextStyle(color: Colors.green, fontSize: 20, fontWeight: FontWeight.bold),
+                                                            ),
+                                                          ),
+                                                          Expanded(flex: 2, child: Text(conController.text == '0' ? '${payController.text} M Advance' : '${payController.text} M Advance, Concession')),
+                                                          Expanded(
+                                                            child: RichText(
+                                                              textAlign: TextAlign.right,
+                                                              text: TextSpan(text: advancetot, style: const TextStyle(color: Colors.black), children: [
+                                                                TextSpan(
+                                                                  text: conController.text != '0' ? ' - ${conController.text}' : '',
+                                                                  style: const TextStyle(color: Colors.redAccent),
+                                                                ),
+                                                              ])
